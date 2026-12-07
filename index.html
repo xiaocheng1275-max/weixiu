@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首頁 | Neverness to Everness Wiki</title>
+<style>
+:root{--bg:#f4f4f6;--page:#fff;--text:#1e1e24;--muted:#6b6b78;--accent:#7b3fe4;--accent2:#ff4f9a;--border:#e2e2e8;--side:#1b1530}
+body.dark{--bg:#0f0d18;--page:#1a1726;--text:#ececf3;--muted:#a3a3b5;--border:#2f2a40}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.global-nav{position:fixed;left:0;top:0;bottom:0;width:66px;background:var(--side);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:18px;z-index:10}
+.global-nav .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-weight:900;display:grid;place-items:center}
+.global-nav a{color:#cfc8e8;font-size:12px;text-align:center}
+.wrap{margin-left:66px}
+.hero{height:220px;background:linear-gradient(120deg,#2a1055 0%,#7b3fe4 45%,#ff4f9a 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
+.community-header{max-width:1200px;margin:-140px auto 0;position:relative;z-index:2;padding:0 24px;color:#fff}
+.community-header h2{margin:0 0 6px;font-size:28px;letter-spacing:.5px}
+.community-header .count{font-size:13px;opacity:.85}
+.top-actions{position:absolute;right:24px;top:0;display:flex;gap:8px}
+.btn{border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent;padding:6px 12px;border-radius:4px;font-size:13px;cursor:pointer}
+.btn.solid{background:#fff;color:var(--accent);border-color:#fff}
+.local-nav{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap}
+.dropdown{position:relative}
+.dropdown>span{display:block;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-radius:4px}
+.dropdown:hover>span{background:rgba(255,255,255,.15)}
+.dropdown ul{display:none;position:absolute;top:100%;left:0;min-width:200px;background:var(--page);border:1px solid var(--border);border-radius:6px;list-style:none;padding:6px 0;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.dropdown:hover ul{display:block}
+.dropdown li a{display:block;padding:6px 16px;color:var(--text);font-size:14px}
+.dropdown li a:hover{background:var(--bg);text-decoration:none}
+main{max-width:1200px;margin:30px auto;padding:0 24px;display:grid;grid-template-columns:1fr 300px;gap:24px}
+.page{background:var(--page);border:1px solid var(--border);border-radius:8px;padding:28px 32px}
+.page-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.page-head h1{margin:0;font-size:30px}
+.tools{display:flex;gap:8px;align-items:center}
+.tools .b{border:1px solid var(--border);padding:5px 10px;border-radius:4px;font-size:13px;color:var(--text);background:var(--page);cursor:pointer}
+select{border:1px solid var(--border);background:var(--page);color:var(--text);padding:4px;border-radius:4px}
+h2.sec{font-size:20px;border-bottom:1px solid var(--border);padding-bottom:6px;margin-top:30px}
+.intro{line-height:1.9;font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.card{border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;background:linear-gradient(160deg,rgba(123,63,228,.08),rgba(255,79,154,.08))}
+.card b{display:block;font-size:15px;margin-bottom:4px}.card small{color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-top:10px}
+.tab{padding:8px 14px;cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
+.tab.active{border-color:var(--accent);color:var(--accent);font-weight:600}
+.empty{color:var(--muted);padding:16px 0;font-size:14px}
+.cat{margin-top:30px;padding:10px 14px;border:1px solid var(--border);border-radius:6px;font-size:14px}
+.license{color:var(--muted);font-size:13px;margin-top:14px}
+aside .box{background:var(--page);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:18px;font-size:14px;line-height:1.7}
+aside h3{margin:0 0 8px;font-size:16px}
+.ad{height:250px;display:grid;place-items:center;color:var(--muted);border:1px dashed var(--border);border-radius:8px;margin-bottom:18px}
+footer{background:var(--side);color:#cfc8e8;padding:36px 24px;margin-left:66px}
+footer .cols{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;font-size:13px}
+footer h4{color:#fff;margin:0 0 10px}footer a{color:#cfc8e8;display:block;margin:4px 0}
+footer .note{max-width:1200px;margin:24px auto 0;font-size:12px;opacity:.7}
+@media(max-width:900px){main{grid-template-columns:1fr}.global-nav{display:none}.wrap,footer{margin-left:0}}
+</style>
+</head>
+<body>
+<nav class="global-nav">
+  <div class="logo">F</div>
+  <a href="#">首頁</a><a href="#">探索</a><a href="#">已儲存</a><a href="#">歷史</a><a href="#">設定</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero"></div>
+  <header class="community-header">
+    <div class="top-actions">
+      <button class="btn" id="theme">🌙 深色主題</button>
+      <button class="btn">登入</button>
+      <button class="btn solid">創建免費帳戶</button>
+    </div>
+    <h2>Neverness to Everness Wiki</h2>
+    <div class="count">1 個頁面</div>
+    <nav class="local-nav">
+      <div class="dropdown"><span>探索 ▾</span><ul>
+        <li><a href="#">首頁</a></li><li><a href="#">討論板</a></li><li><a href="#">所有頁面</a></li>
+        <li><a href="#">社區頁</a></li><li><a href="#">互動式地圖</a></li><li><a href="#">近期網誌</a></li></ul></div>
+      <div class="dropdown"><span>頁面 ▾</span><ul>
+        <li><a href="#">Neverness to Everness Wiki</a></li><li><a href="#">首页</a></li><li><a href="#">近期網誌</a></li></ul></div>
+      <div class="dropdown"><span>分類 ▾</span><ul>
+        <li><a href="#">模板</a></li><li><a href="#">模板文件</a></li></ul></div>
+      <div class="dropdown"><span>社群 ▾</span><ul>
+        <li><a href="#">社群中心</a></li><li><a href="#">說明</a></li></ul></div>
+    </nav>
+  </header>
+
+  <main>
+    <article class="page">
+      <div class="page-head">
+        <h1>首頁</h1>
+        <div class="tools">
+          <select aria-label="語言變體">
+            <option>臺灣正體</option><option>不转换</option><option>简体</option><option>繁體</option>
+            <option>大陆简体</option><option>香港繁體</option><option>澳門繁體</option><option>大马简体</option><option>新加坡简体</option>
+          </select>
+          <button class="b">☆ 儲存</button><button class="b">✎ 編輯</button>
+        </div>
+      </div>
+
+      <p class="intro">《<b>異環</b>》（英語：<i>Neverness to Everness</i>）是由完美世界旗下的 Hotta Studio（幻塔工作室）自主研發的一款超自然都市開放世界 RPG。它結合了開放世界探索、角色扮演、動作戰鬥及劇情敘事等元素，為玩家帶來沉浸式的都市冒險體驗。遊戲於 2026 年 4 月 23 日正式開啟全球全平台公測，支持 PC、安卓、iOS、Mac、鴻蒙及 PS5 等多個平台，且多平台數據互通。</p>
+
+      <div class="cards">
+        <div class="card"><b>角色</b><small>可操作角色一覽</small></div>
+        <div class="card"><b>世界觀</b><small>超自然都市設定</small></div>
+        <div class="card"><b>地圖</b><small>互動式地圖</small></div>
+        <div class="card"><b>戰鬥</b><small>動作系統解析</small></div>
+        <div class="card"><b>劇情</b><small>主線與支線</small></div>
+        <div class="card"><b>更新</b><small>版本公告</small></div>
+      </div>
+
+      <h2 class="sec">UE5 AES 256密鑰</h2>
+      <p class="empty">（尚無內容）</p>
+
+      <h2 class="sec">描述主題</h2>
+      <p>您需要簡要描述這個wiki的主題。這樣方便其他使用者了解這個社區、分享和貢獻。</p>
+
+      <h2 class="sec">近期變更</h2>
+      <p>在本頁追蹤wiki的近期變更。 <a href="#">說明</a></p>
+      <div class="tabs">
+        <div class="tab active">wiki動態</div><div class="tab">社交動態</div><div class="tab">圖片動態</div>
+      </div>
+      <p class="empty">於指定時間內沒有符合條件的變更。</p>
+
+      <div class="cat">分類：<a href="#">索引</a></div>
+      <p class="license">除非另有註明，否則社區內容均使用 <a href="#">CC-BY-SA</a> 授權條款。</p>
+    </article>
+
+    <aside>
+      <div class="ad">廣告</div>
+      <div class="box"><h3>上傳檔案</h3>影片和圖片是最好的資訊來源。您可以直接從您的電腦上傳檔案。</div>
+      <div class="box"><h3>關於本Wiki</h3>Neverness to Everness Wiki 是 Fandom 上的一個遊戲社區。</div>
+    </aside>
+  </main>
+</div>
+
+<footer>
+  <div class="cols">
+    <div><h4>探索更多</h4><a href="#">Fandom</a><a href="#">Fanatical</a><a href="#">GameSpot</a><a href="#">Metacritic</a><a href="#">TV Guide</a></div>
+    <div><h4>概覽</h4><a href="#">什麼是Fandom？</a><a href="#">關於我們</a><a href="#">公司招聘</a><a href="#">使用條款</a><a href="#">隱私權政策</a></div>
+    <div><h4>社群</h4><a href="#">社群中心</a><a href="#">支援</a><a href="#">說明</a><a href="#">無障礙聲明</a></div>
+    <div><h4>Fandom app</h4>和您最喜歡的粉絲社群保持同步，千萬不要錯過任何消息。</div>
+  </div>
+  <div class="note">Neverness to Everness Wiki是Fandom上的一個遊戲社區。（本頁為靜態仿製示例）</div>
+</footer>
+
+<script>
+document.getElementById('theme').onclick=function(){
+  document.body.classList.toggle('dark');
+  this.textContent=document.body.classList.contains('dark')?'☀ 淺色主題':'🌙 深色主題';
+};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+});
+</script>
+</body>
+</html>
