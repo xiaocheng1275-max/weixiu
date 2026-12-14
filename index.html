@@ -2,158 +2,244 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>首頁 | Neverness to Everness Wiki</title>
-<style>
-:root{--bg:#f4f4f6;--page:#fff;--text:#1e1e24;--muted:#6b6b78;--accent:#7b3fe4;--accent2:#ff4f9a;--border:#e2e2e8;--side:#1b1530}
-body.dark{--bg:#0f0d18;--page:#1a1726;--text:#ececf3;--muted:#a3a3b5;--border:#2f2a40}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.global-nav{position:fixed;left:0;top:0;bottom:0;width:66px;background:var(--side);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:18px;z-index:10}
-.global-nav .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-weight:900;display:grid;place-items:center}
-.global-nav a{color:#cfc8e8;font-size:12px;text-align:center}
-.wrap{margin-left:66px}
-.hero{height:220px;background:linear-gradient(120deg,#2a1055 0%,#7b3fe4 45%,#ff4f9a 100%);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
-.community-header{max-width:1200px;margin:-140px auto 0;position:relative;z-index:2;padding:0 24px;color:#fff}
-.community-header h2{margin:0 0 6px;font-size:28px;letter-spacing:.5px}
-.community-header .count{font-size:13px;opacity:.85}
-.top-actions{position:absolute;right:24px;top:0;display:flex;gap:8px}
-.btn{border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent;padding:6px 12px;border-radius:4px;font-size:13px;cursor:pointer}
-.btn.solid{background:#fff;color:var(--accent);border-color:#fff}
-.local-nav{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap}
-.dropdown{position:relative}
-.dropdown>span{display:block;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-radius:4px}
-.dropdown:hover>span{background:rgba(255,255,255,.15)}
-.dropdown ul{display:none;position:absolute;top:100%;left:0;min-width:200px;background:var(--page);border:1px solid var(--border);border-radius:6px;list-style:none;padding:6px 0;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.dropdown:hover ul{display:block}
-.dropdown li a{display:block;padding:6px 16px;color:var(--text);font-size:14px}
-.dropdown li a:hover{background:var(--bg);text-decoration:none}
-main{max-width:1200px;margin:30px auto;padding:0 24px;display:grid;grid-template-columns:1fr 300px;gap:24px}
-.page{background:var(--page);border:1px solid var(--border);border-radius:8px;padding:28px 32px}
-.page-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap;gap:10px}
-.page-head h1{margin:0;font-size:30px}
-.tools{display:flex;gap:8px;align-items:center}
-.tools .b{border:1px solid var(--border);padding:5px 10px;border-radius:4px;font-size:13px;color:var(--text);background:var(--page);cursor:pointer}
-select{border:1px solid var(--border);background:var(--page);color:var(--text);padding:4px;border-radius:4px}
-h2.sec{font-size:20px;border-bottom:1px solid var(--border);padding-bottom:6px;margin-top:30px}
-.intro{line-height:1.9;font-size:15.5px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
-.card{border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;background:linear-gradient(160deg,rgba(123,63,228,.08),rgba(255,79,154,.08))}
-.card b{display:block;font-size:15px;margin-bottom:4px}.card small{color:var(--muted)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-top:10px}
-.tab{padding:8px 14px;cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
-.tab.active{border-color:var(--accent);color:var(--accent);font-weight:600}
-.empty{color:var(--muted);padding:16px 0;font-size:14px}
-.cat{margin-top:30px;padding:10px 14px;border:1px solid var(--border);border-radius:6px;font-size:14px}
-.license{color:var(--muted);font-size:13px;margin-top:14px}
-aside .box{background:var(--page);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:18px;font-size:14px;line-height:1.7}
-aside h3{margin:0 0 8px;font-size:16px}
-.ad{height:250px;display:grid;place-items:center;color:var(--muted);border:1px dashed var(--border);border-radius:8px;margin-bottom:18px}
-footer{background:var(--side);color:#cfc8e8;padding:36px 24px;margin-left:66px}
-footer .cols{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;font-size:13px}
-footer h4{color:#fff;margin:0 0 10px}footer a{color:#cfc8e8;display:block;margin:4px 0}
-footer .note{max-width:1200px;margin:24px auto 0;font-size:12px;opacity:.7}
-@media(max-width:900px){main{grid-template-columns:1fr}.global-nav{display:none}.wrap,footer{margin-left:0}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="吉星派對（星引擎 Party／Astral Party）非官方攻略百科：遊戲介紹、戰鬥規則、角色圖鑑、技能一覽、活動情報與合作隊伍搭配。">
+<meta name="theme-color" content="#ff8fbf">
+<title>吉星派對攻略百科 ✦ Astral Party Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<nav class="global-nav">
-  <div class="logo">F</div>
-  <a href="#">首頁</a><a href="#">探索</a><a href="#">已儲存</a><a href="#">歷史</a><a href="#">設定</a>
-</nav>
+  <div class="sky" aria-hidden="true"></div>
 
-<div class="wrap">
-  <div class="hero"></div>
-  <header class="community-header">
-    <div class="top-actions">
-      <button class="btn" id="theme">🌙 深色主題</button>
-      <button class="btn">登入</button>
-      <button class="btn solid">創建免費帳戶</button>
-    </div>
-    <h2>Neverness to Everness Wiki</h2>
-    <div class="count">1 個頁面</div>
-    <nav class="local-nav">
-      <div class="dropdown"><span>探索 ▾</span><ul>
-        <li><a href="#">首頁</a></li><li><a href="#">討論板</a></li><li><a href="#">所有頁面</a></li>
-        <li><a href="#">社區頁</a></li><li><a href="#">互動式地圖</a></li><li><a href="#">近期網誌</a></li></ul></div>
-      <div class="dropdown"><span>頁面 ▾</span><ul>
-        <li><a href="#">Neverness to Everness Wiki</a></li><li><a href="#">首页</a></li><li><a href="#">近期網誌</a></li></ul></div>
-      <div class="dropdown"><span>分類 ▾</span><ul>
-        <li><a href="#">模板</a></li><li><a href="#">模板文件</a></li></ul></div>
-      <div class="dropdown"><span>社群 ▾</span><ul>
-        <li><a href="#">社群中心</a></li><li><a href="#">說明</a></li></ul></div>
+  <header class="topbar">
+    <a class="logo" href="#home" aria-label="回到首頁">
+      <span class="logo-star">★</span>
+      <span class="logo-text">吉星派對<small>攻略百科</small></span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="主要導覽">
+      <a href="#home" data-view="home">🏠 首頁</a>
+      <a href="#intro" data-view="intro">📖 遊戲介紹</a>
+      <a href="#rules" data-view="rules">🎲 戰鬥規則</a>
+      <a href="#characters" data-view="characters">🌸 角色圖鑑</a>
+      <a href="#skills" data-view="skills">✨ 技能一覽</a>
+      <a href="#events" data-view="events">🎀 活動情報</a>
+      <a href="#teams" data-view="teams">🤝 隊伍推薦</a>
     </nav>
+    <div class="top-actions">
+      <button class="icon-btn search-trigger" id="searchOpen" aria-label="搜尋（快捷鍵 /）">
+        🔍 <span class="hide-sm">搜尋</span><kbd class="hide-sm">/</kbd>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="切換深色模式">🌙</button>
+    </div>
   </header>
 
-  <main>
-    <article class="page">
-      <div class="page-head">
-        <h1>首頁</h1>
-        <div class="tools">
-          <select aria-label="語言變體">
-            <option>臺灣正體</option><option>不转换</option><option>简体</option><option>繁體</option>
-            <option>大陆简体</option><option>香港繁體</option><option>澳門繁體</option><option>大马简体</option><option>新加坡简体</option>
-          </select>
-          <button class="b">☆ 儲存</button><button class="b">✎ 編輯</button>
+  <main id="app">
+    <!-- 首頁 -->
+    <section class="view" id="view-home" data-title="首頁">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="hero-kicker">✦ 非官方玩家攻略站 ✦</p>
+          <h1>吉星派對<span>攻略百科</span></h1>
+          <p class="hero-sub">星引擎 Party ／ Astral Party ／ アストラルパーティー</p>
+          <p class="hero-desc">擲骰子、出手牌、和朋友在棋盤上大亂鬥！角色、技能、規則與最新活動一次查清楚 ♪</p>
+          <div class="hero-cta">
+            <a class="btn btn-pink" href="#characters">🌸 看角色圖鑑</a>
+            <a class="btn btn-white" href="#events">🎀 本期活動</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="dice dice-a">⚄</div>
+          <div class="dice dice-b">⚂</div>
+          <div class="hero-bubble">一起來<br>派對吧！</div>
         </div>
       </div>
 
-      <p class="intro">《<b>異環</b>》（英語：<i>Neverness to Everness</i>）是由完美世界旗下的 Hotta Studio（幻塔工作室）自主研發的一款超自然都市開放世界 RPG。它結合了開放世界探索、角色扮演、動作戰鬥及劇情敘事等元素，為玩家帶來沉浸式的都市冒險體驗。遊戲於 2026 年 4 月 23 日正式開啟全球全平台公測，支持 PC、安卓、iOS、Mac、鴻蒙及 PS5 等多個平台，且多平台數據互通。</p>
+      <div class="stat-row" id="homeStats"></div>
 
-      <div class="cards">
-        <div class="card"><b>角色</b><small>可操作角色一覽</small></div>
-        <div class="card"><b>世界觀</b><small>超自然都市設定</small></div>
-        <div class="card"><b>地圖</b><small>互動式地圖</small></div>
-        <div class="card"><b>戰鬥</b><small>動作系統解析</small></div>
-        <div class="card"><b>劇情</b><small>主線與支線</small></div>
-        <div class="card"><b>更新</b><small>版本公告</small></div>
+      <div class="section-head"><h2>🎀 本期進行中</h2><a href="#events" class="more">全部活動 →</a></div>
+      <div class="cards-scroll" id="homeEvents"></div>
+
+      <div class="home-grid">
+        <div class="panel pick-panel">
+          <div class="section-head"><h2>🎲 今天玩誰？</h2></div>
+          <p class="muted">不知道選哪位角色？讓骰子幫你決定！</p>
+          <div id="pickResult" class="pick-result"></div>
+          <button class="btn btn-pink" id="pickBtn">擲骰子抽角色！</button>
+        </div>
+        <div class="panel">
+          <div class="section-head"><h2>🗂 分類導覽</h2></div>
+          <div class="quick-cats">
+            <a href="#intro" class="qcat c1"><b>📖</b>遊戲介紹<small>模式・地圖</small></a>
+            <a href="#rules" class="qcat c2"><b>🎲</b>戰鬥規則<small>勝利・地塊</small></a>
+            <a href="#characters" class="qcat c3"><b>🌸</b>角色圖鑑<small>38 位角色</small></a>
+            <a href="#skills" class="qcat c4"><b>✨</b>技能一覽<small>對戰・合作</small></a>
+            <a href="#events" class="qcat c5"><b>🎀</b>活動情報<small>本期・歷年</small></a>
+            <a href="#teams" class="qcat c6"><b>🤝</b>隊伍推薦<small>羈絆・組隊</small></a>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <h2 class="sec">UE5 AES 256密鑰</h2>
-      <p class="empty">（尚無內容）</p>
-
-      <h2 class="sec">描述主題</h2>
-      <p>您需要簡要描述這個wiki的主題。這樣方便其他使用者了解這個社區、分享和貢獻。</p>
-
-      <h2 class="sec">近期變更</h2>
-      <p>在本頁追蹤wiki的近期變更。 <a href="#">說明</a></p>
-      <div class="tabs">
-        <div class="tab active">wiki動態</div><div class="tab">社交動態</div><div class="tab">圖片動態</div>
+    <!-- 遊戲介紹 -->
+    <section class="view" id="view-intro" data-title="遊戲介紹">
+      <div class="page-title"><h1>📖 遊戲介紹</h1><p>《吉星派對》是什麼樣的遊戲？</p></div>
+      <div class="intro-grid">
+        <div class="panel"><h2>✦ 遊戲特色</h2><ul class="pitch" id="introPitch"></ul></div>
+        <div class="panel"><h2>✦ 基本資料</h2><dl class="facts" id="introFacts"></dl></div>
       </div>
-      <p class="empty">於指定時間內沒有符合條件的變更。</p>
+      <div class="section-head"><h2>🎮 遊戲模式</h2></div>
+      <div class="mode-grid" id="introModes"></div>
+      <div class="section-head"><h2>🗺 地圖一覽</h2></div>
+      <div class="tabs" id="mapTabs" role="tablist"></div>
+      <div class="map-grid" id="mapList"></div>
+    </section>
 
-      <div class="cat">分類：<a href="#">索引</a></div>
-      <p class="license">除非另有註明，否則社區內容均使用 <a href="#">CC-BY-SA</a> 授權條款。</p>
-    </article>
+    <!-- 戰鬥規則 -->
+    <section class="view" id="view-rules" data-title="戰鬥規則">
+      <div class="page-title"><h1>🎲 戰鬥規則</h1><p>勝利條件、骰子戰鬥、星選者與地塊效果</p></div>
+      <div class="rule-grid" id="ruleList"></div>
+      <div class="section-head"><h2>🧩 地塊圖鑑</h2><span class="muted" id="tileCount"></span></div>
+      <input class="input" id="tileSearch" type="search" placeholder="搜尋地塊名稱或效果，例如：回復、傷害、星幣…">
+      <div class="tile-grid" id="tileList"></div>
+    </section>
 
-    <aside>
-      <div class="ad">廣告</div>
-      <div class="box"><h3>上傳檔案</h3>影片和圖片是最好的資訊來源。您可以直接從您的電腦上傳檔案。</div>
-      <div class="box"><h3>關於本Wiki</h3>Neverness to Everness Wiki 是 Fandom 上的一個遊戲社區。</div>
-    </aside>
+    <!-- 角色圖鑑 -->
+    <section class="view" id="view-characters" data-title="角色圖鑑">
+      <div class="page-title"><h1>🌸 角色圖鑑</h1><p>點擊角色卡查看技能、潛能與人物檔案</p></div>
+      <div class="filters panel">
+        <input class="input" id="charSearch" type="search" placeholder="搜尋角色名、稱號、組織或技能…">
+        <div class="filter-row"><span class="flabel">性別</span><div class="chips" id="fGender"></div></div>
+        <div class="filter-row"><span class="flabel">時期</span><div class="chips" id="fEra"></div></div>
+        <div class="filter-row"><span class="flabel">技能特徵</span><div class="chips" id="fTag"></div></div>
+        <div class="filter-row">
+          <span class="flabel">排序</span>
+          <select class="select" id="charSort">
+            <option value="id">編號</option>
+            <option value="release">上線時間（新→舊）</option>
+            <option value="atk">攻擊力（高→低）</option>
+            <option value="def">防禦力（高→低）</option>
+            <option value="hp">生命值（高→低）</option>
+          </select>
+          <select class="select" id="charOrg"><option value="">所有組織</option></select>
+          <label class="toggle"><input type="checkbox" id="favOnly"> ♥ 只看收藏</label>
+          <button class="btn btn-small btn-white" id="resetFilters">重設</button>
+        </div>
+        <p class="muted small">「技能特徵」依技能文字中的關鍵字自動標示（例如提及「友方」即標為輔助隊友），僅供篩選參考。</p>
+      </div>
+      <p class="result-count" id="charCount"></p>
+      <div class="char-grid" id="charGrid"></div>
+    </section>
+
+    <!-- 技能一覽 -->
+    <section class="view" id="view-skills" data-title="技能一覽">
+      <div class="page-title"><h1>✨ 技能一覽</h1><p>全角色主動／被動技能速查，可切換對戰與合作模式</p></div>
+      <div class="filters panel">
+        <input class="input" id="skillSearch" type="search" placeholder="搜尋技能名或效果，例如：星幣、反擊、傳送…">
+        <div class="filter-row"><span class="flabel">模式</span><div class="chips" id="sMode"></div></div>
+        <div class="filter-row"><span class="flabel">種類</span><div class="chips" id="sKind"></div></div>
+        <div class="filter-row"><span class="flabel">冷卻</span><div class="chips" id="sCd"></div></div>
+      </div>
+      <p class="result-count" id="skillCount"></p>
+      <div class="skill-list" id="skillList"></div>
+    </section>
+
+    <!-- 活動情報 -->
+    <section class="view" id="view-events" data-title="活動情報">
+      <div class="page-title"><h1>🎀 活動情報</h1><p id="eventsVersion"></p></div>
+      <div class="filters panel">
+        <div class="filter-row"><span class="flabel">狀態</span><div class="chips" id="eStatus"></div></div>
+        <div class="filter-row"><span class="flabel">類型</span><div class="chips" id="eType"></div></div>
+      </div>
+      <div class="event-grid" id="eventList"></div>
+      <div class="intro-grid">
+        <div class="panel"><h2>⚖️ 平衡性調整重點</h2><ul class="pitch" id="balanceList"></ul><p class="muted small" id="rewardNote"></p></div>
+        <div class="panel"><h2>📚 活動類型說明</h2><dl class="facts" id="typeList"></dl></div>
+      </div>
+      <div class="section-head"><h2>🗓 歷年活動時間軸</h2><span class="muted" id="histCount"></span></div>
+      <div class="filters panel">
+        <div class="filter-row"><span class="flabel">年份</span><div class="chips" id="hYear"></div></div>
+        <div class="filter-row"><span class="flabel">類型</span><div class="chips" id="hType"></div></div>
+      </div>
+      <ol class="timeline" id="historyList"></ol>
+    </section>
+
+    <!-- 隊伍推薦 -->
+    <section class="view" id="view-teams" data-title="隊伍推薦">
+      <div class="page-title"><h1>🤝 隊伍推薦</h1><p>合作挑戰模式中，部分角色擁有「指名隊友」的專屬被動技能</p></div>
+      <div class="notice">💡 以下推薦組合<b>只依據遊戲內技能文字中明確寫出的角色聯動</b>整理，並非強度排行。實際強弱請依地圖、難度與籌碼自行判斷。</div>
+      <div class="combo-grid" id="comboList"></div>
+
+      <div class="section-head"><h2>🛠 組隊模擬器</h2><span class="muted">最多 4 人，點選角色加入</span></div>
+      <div class="panel builder">
+        <div class="slots" id="teamSlots"></div>
+        <div class="builder-actions">
+          <button class="btn btn-small btn-white" id="teamClear">清空隊伍</button>
+          <button class="btn btn-small btn-white" id="teamShare">🔗 複製分享連結</button>
+        </div>
+        <div id="teamAnalysis" class="team-analysis"></div>
+      </div>
+      <input class="input" id="teamSearch" type="search" placeholder="搜尋要加入的角色…">
+      <div class="mini-grid" id="teamPicker"></div>
+    </section>
   </main>
-</div>
 
-<footer>
-  <div class="cols">
-    <div><h4>探索更多</h4><a href="#">Fandom</a><a href="#">Fanatical</a><a href="#">GameSpot</a><a href="#">Metacritic</a><a href="#">TV Guide</a></div>
-    <div><h4>概覽</h4><a href="#">什麼是Fandom？</a><a href="#">關於我們</a><a href="#">公司招聘</a><a href="#">使用條款</a><a href="#">隱私權政策</a></div>
-    <div><h4>社群</h4><a href="#">社群中心</a><a href="#">支援</a><a href="#">說明</a><a href="#">無障礙聲明</a></div>
-    <div><h4>Fandom app</h4>和您最喜歡的粉絲社群保持同步，千萬不要錯過任何消息。</div>
+  <!-- 比較列 -->
+  <div class="compare-bar" id="compareBar" hidden>
+    <div class="compare-avatars" id="compareAvatars"></div>
+    <button class="btn btn-small btn-pink" id="compareOpen">📊 比較數值</button>
+    <button class="btn btn-small btn-white" id="compareClear">清除</button>
   </div>
-  <div class="note">Neverness to Everness Wiki是Fandom上的一個遊戲社區。（本頁為靜態仿製示例）</div>
-</footer>
 
-<script>
-document.getElementById('theme').onclick=function(){
-  document.body.classList.toggle('dark');
-  this.textContent=document.body.classList.contains('dark')?'☀ 淺色主題':'🌙 深色主題';
-};
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
-});
-</script>
+  <!-- 角色詳情 -->
+  <dialog class="modal" id="charModal" aria-labelledby="cmName">
+    <div class="modal-inner" id="charModalBody"></div>
+  </dialog>
+
+  <!-- 比較 -->
+  <dialog class="modal" id="compareModal" aria-label="角色數值比較">
+    <div class="modal-inner" id="compareBody"></div>
+  </dialog>
+
+  <!-- 搜尋 -->
+  <dialog class="modal search-modal" id="searchModal" aria-label="全站搜尋">
+    <div class="modal-inner">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="globalSearch" type="search" placeholder="搜尋角色、技能、地塊、規則、活動…" autocomplete="off">
+        <button class="icon-btn" data-close aria-label="關閉">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </dialog>
+
+  <nav class="bottomnav" aria-label="手機導覽">
+    <a href="#home" data-view="home"><b>🏠</b>首頁</a>
+    <a href="#rules" data-view="rules"><b>🎲</b>規則</a>
+    <a href="#characters" data-view="characters"><b>🌸</b>角色</a>
+    <a href="#events" data-view="events"><b>🎀</b>活動</a>
+    <button id="moreBtn" aria-label="更多分類"><b>☰</b>更多</button>
+  </nav>
+  <div class="more-sheet" id="moreSheet" hidden>
+    <a href="#intro">📖 遊戲介紹</a>
+    <a href="#skills">✨ 技能一覽</a>
+    <a href="#teams">🤝 隊伍推薦</a>
+    <a href="minigame/index.html">🎲 自製擲骰小遊戲</a>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="回到頂端">▲</button>
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer class="footer">
+    <p>✦ 本站為玩家自製的<b>非官方</b>攻略網站，與遊戲官方無關。遊戲名稱、角色與圖片版權歸 STAR ENGINE PROJECT 及相關權利人所有。</p>
+    <p>資料來源：<span id="sourceLinks"></span>　資料整理日期：<span id="updated"></span></p>
+    <p>原始資料為簡體中文，本站轉寫為繁體字，名稱可能與繁體中文版官方譯名不同；遊戲更新後內容可能有變動，請以遊戲內為準。</p>
+    <p><a href="minigame/index.html">🎲 另有一個自製的擲骰小遊戲（練習作品，規則與正式遊戲無關）</a></p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
